@@ -29,6 +29,7 @@
         <maven.compiler.target>${java.version}</maven.compiler.target>
 
         <spring-boot-dependencies.version>4.1.1</spring-boot-dependencies.version>
+        <kafka-clients.version>4.2.2</kafka-clients.version>
 
         <maven-surefire-plugin.version>3.5.5</maven-surefire-plugin.version>
         <maven-failsafe-plugin.version>3.5.5</maven-failsafe-plugin.version>
@@ -37,7 +38,7 @@
         <build-helper-maven-plugin>3.6.0</build-helper-maven-plugin>
 
         <!-- Internal Dependencies -->
-        <ch-boms.version>0.1.42</ch-boms.version>
+        <ch-boms.version>0.1.46</ch-boms.version>
 
         <!-- 3rd Party dependencies -->
         <system-lambda.version>1.2.1</system-lambda.version>
@@ -56,6 +57,13 @@
 
     <dependencyManagement>
         <dependencies>
+
+            <!-- CVE-2026-110985: remove once spring-boot-dependencies manages 4.2.2 or later -->
+            <dependency>
+                <groupId>org.apache.kafka</groupId>
+                <artifactId>kafka-clients</artifactId>
+                <version>${kafka-clients.version}</version>
+            </dependency>
 
             <!-- Import CH BOM first so CH-approved versions (CVE overrides) take precedence -->
             <dependency>
