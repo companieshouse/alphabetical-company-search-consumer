@@ -64,6 +64,17 @@
                 <artifactId>kafka-clients</artifactId>
                 <version>${kafka-clients.version}</version>
             </dependency>
+            <dependency>
+                <groupId>org.apache.kafka</groupId>
+                <artifactId>kafka-clients</artifactId>
+                <classifier>test</classifier>
+                <version>${kafka-clients.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.kafka</groupId>
+                <artifactId>kafka_2.13</artifactId>
+                <version>${kafka-clients.version}</version>
+            </dependency>
 
             <!-- Import CH BOM first so CH-approved versions (CVE overrides) take precedence -->
             <dependency>
